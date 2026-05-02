@@ -1,0 +1,463 @@
+/* ベース */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Kosugi Maru', sans-serif;
+  background-color: #fffaf7;
+  color: #5a4040;
+  line-height: 1.7;
+}
+
+/* ヘッダー */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #ffd6e0 0%, #fce4ff 100%);
+  box-shadow: 0 2px 8px rgba(200, 120, 150, 0.15);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #c0607a;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #a04060;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #e06090;
+}
+
+/* ヒーロー */
+.hero {
+  background: linear-gradient(160deg, #fff0f5 0%, #f3e8ff 50%, #fff9e0 100%);
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-emoji-row {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.float-cat {
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+  margin: 0 8px;
+}
+
+.float-cat.delay1 { animation-delay: 0.5s; font-size: 3rem; }
+.float-cat.delay2 { animation-delay: 1s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  color: #c0607a;
+  margin-bottom: 16px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: #a06080;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff9ec5, #d06bff);
+  color: white;
+  text-decoration: none;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(200, 100, 180, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(200, 100, 180, 0.4);
+}
+
+.hero-paws {
+  margin-top: 48px;
+  font-size: 1.4rem;
+  opacity: 0.3;
+  letter-spacing: 6px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* セクション共通 */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.section-pastel {
+  max-width: 100%;
+  background: linear-gradient(135deg, #fff9e0 0%, #fce4ff 100%);
+  padding: 72px 24px;
+}
+
+.section-pastel > * {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #c0607a;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  text-align: center;
+  color: #a08090;
+  font-size: 0.9rem;
+  margin-bottom: 36px;
+}
+
+/* プロフィールカード */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.profile-card {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  padding: 36px 28px 28px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(200, 120, 160, 0.12);
+  transition: transform 0.25s, box-shadow 0.25s;
+  overflow: visible;
+}
+
+.profile-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 32px rgba(200, 120, 160, 0.22);
+}
+
+/* 猫耳 */
+.cat-ear-left,
+.cat-ear-right {
+  position: absolute;
+  top: -18px;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+}
+
+.cat-ear-left { left: 24px; }
+.cat-ear-right { right: 24px; }
+
+.card-mike .cat-ear-left,
+.card-mike .cat-ear-right {
+  border-bottom: 30px solid #ffd6e0;
+}
+
+.card-choco .cat-ear-left,
+.card-choco .cat-ear-right {
+  border-bottom: 30px solid #e8d5f5;
+}
+
+/* プロフィール画像 */
+.profile-img-wrap {
+  margin-bottom: 16px;
+}
+
+.profile-img-placeholder {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd6e0, #ffecf2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 4px dashed #ffaac8;
+  font-size: 3rem;
+}
+
+.profile-img-placeholder p {
+  font-size: 0.65rem;
+  color: #c08090;
+  margin-top: 4px;
+}
+
+.profile-img-placeholder.choco {
+  background: linear-gradient(135deg, #e8d5f5, #f3e8ff);
+  border-color: #c8a0e8;
+}
+
+/* 実際の写真を使う場合 */
+.profile-img-wrap img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffd6e0;
+}
+
+.card-choco .profile-img-wrap img {
+  border-color: #e8d5f5;
+}
+
+.cat-name {
+  font-size: 1.7rem;
+  color: #c0607a;
+  margin-bottom: 8px;
+}
+
+.card-choco .cat-name {
+  color: #9060c0;
+}
+
+.cat-badge {
+  display: inline-block;
+  background: #ffd6e0;
+  color: #c0607a;
+  padding: 3px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.choco-badge {
+  background: #e8d5f5;
+  color: #9060c0;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 6px 8px;
+  border-bottom: 1px dashed #f0d8e0;
+}
+
+.profile-table th {
+  color: #c08090;
+  width: 38%;
+  white-space: nowrap;
+}
+
+.card-choco .profile-table th {
+  color: #a080c0;
+}
+
+.card-choco .profile-table th,
+.card-choco .profile-table td {
+  border-bottom-color: #e0d0f0;
+}
+
+.cat-message {
+  margin-top: 16px;
+  font-size: 1rem;
+  color: #c08090;
+  background: #fff5f8;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border-left: 3px solid #ffaac8;
+}
+
+.card-choco .cat-message {
+  color: #a080c0;
+  background: #f8f4ff;
+  border-left-color: #c8a0e8;
+}
+
+/* ギャラリー */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto 24px;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(180, 100, 180, 0.25);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholder-img {
+  background: linear-gradient(135deg, #fce4ff, #ffd6e0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #c090c0;
+}
+
+.placeholder-img p {
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
+.gallery-hint {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #a08090;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.gallery-hint code {
+  background: #ffe0f0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85em;
+}
+
+/* 日記 */
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.diary-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 3px 16px rgba(200, 120, 160, 0.1);
+  border-top: 4px solid #ffd6e0;
+  transition: transform 0.2s;
+}
+
+.diary-card:nth-child(2) { border-top-color: #e8d5f5; }
+.diary-card:nth-child(3) { border-top-color: #fff3cd; }
+
+.diary-card:hover {
+  transform: translateY(-4px);
+}
+
+.diary-date {
+  font-size: 0.8rem;
+  color: #c08090;
+  margin-bottom: 8px;
+}
+
+.diary-title {
+  font-size: 1.05rem;
+  color: #5a4040;
+  margin-bottom: 12px;
+}
+
+.diary-card p {
+  font-size: 0.92rem;
+  color: #7a6060;
+  margin-bottom: 14px;
+}
+
+.diary-tag {
+  font-size: 0.8rem;
+  color: #c0a0b0;
+}
+
+/* フッター */
+footer {
+  background: linear-gradient(135deg, #ffd6e0, #e8d5f5);
+  text-align: center;
+  padding: 36px 24px;
+  color: #c0607a;
+  font-size: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  margin-top: 8px;
+  color: #d090a8;
+}
+
+/* レスポンシブ */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.8rem; }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav a { margin-left: 12px; font-size: 0.85rem; }
+}
+
+@media (max-width: 400px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
